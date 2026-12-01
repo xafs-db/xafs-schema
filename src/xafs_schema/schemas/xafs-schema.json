@@ -1,0 +1,3382 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/xafs-db/xafs-schema/main/release/20230203/2020-12/xafs-schema.json",
+  "title": "XAFS metadata schema (XAFS.20230203, loose)",
+  "type": "object",
+  "properties": {
+    "data_info": {
+      "type": "object",
+      "properties": {
+        "data_depositor": {
+          "type": "object",
+          "properties": {
+            "organization": {
+              "title": "データ登録者の組織",
+              "description": "organization of data depositor\n@data_info@data_depositor@organization (required · string)",
+              "examples": [
+                "Ritsumeikan"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "affiliation": {
+              "title": "データ登録者の所属",
+              "description": "affiliation of data depositor\n@data_info@data_depositor@affiliation (optional · string)",
+              "examples": [
+                "Institute for Catalysis"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "title": "データ登録者の名前",
+              "description": "name of data depositor\n@data_info@data_depositor@name (required · string)",
+              "examples": [
+                "Taro KEK"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "title": "データ登録者の役割",
+              "description": "role of data depositor\n@data_info@data_depositor@role (optional · string)\nEnum: analyst, manager, director",
+              "examples": [
+                "analyst"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ],
+              "enum": [
+                "analyst",
+                "manager",
+                "director",
+                null
+              ]
+            }
+          },
+          "required": [
+            "organization",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "contact_name": {
+          "type": "object",
+          "properties": {
+            "organization": {
+              "title": "データ責任者の組織",
+              "description": "organization of data depositor\n@data_info@contact_name@organization (required · string)",
+              "examples": [
+                "Ritsumeikan"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "affiliation": {
+              "title": "データ責任者の所属",
+              "description": "affiliation of data depositor\n@data_info@contact_name@affiliation (optional · string)",
+              "examples": [
+                "Ritsumeikan SR center"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "title": "データ責任者(所属名でもよい)",
+              "description": "contact name (person or affiliation)\n@data_info@contact_name@name (required · string)",
+              "examples": [
+                "Jiro Hokudai"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "title": "データ責任者の役割",
+              "description": "role of data contact name\n@data_info@contact_name@role (optional · string)\nEnum: contractor, principal investigator, head of the institution, responsible",
+              "examples": [
+                "responsible"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ],
+              "enum": [
+                "contractor",
+                "principal investigator",
+                "head of the institution",
+                "responsible",
+                null
+              ]
+            }
+          },
+          "required": [
+            "organization",
+            "name"
+          ],
+          "additionalProperties": false
+        },
+        "access_rights": {
+          "title": "アクセス権限",
+          "description": "access rights\n@data_info@access_rights (optional · string)\nSupplement: open または close (未入力の場合はclose)\nEnum: open, close",
+          "examples": [
+            "open"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "enum": [
+            "open",
+            "close",
+            null
+          ]
+        },
+        "license": {
+          "title": "ライセンス",
+          "description": "license\n@data_info@license (optional · string)",
+          "examples": [
+            "CC BY-NC-SA"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "deposite_time": {
+          "type": "object",
+          "properties": {
+            "create_time": {
+              "title": "データ登録の生成日時",
+              "description": "create time of data deposite\n@data_info@deposite_time@create_time (required · date)",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])([ T]([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "update_time": {
+              "title": "データ登録の更新日時",
+              "description": "update time of data deposite\n@data_info@deposite_time@update_time (optional · date)",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])([ T]([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "create_time"
+          ],
+          "additionalProperties": false
+        },
+        "title": {
+          "title": "データセットの題名(英語)",
+          "description": "title of work (english)\n@data_info@title (required · text)\nSupplement: 課題番号(英語)など",
+          "examples": [
+            "XAFS measurement of Cu"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "title_ja": {
+          "title": "データセットの題名(日本語)",
+          "description": "title of work (japanses)\n@data_info@title_ja (optional · text)\nSupplement: 課題番号(日本語)など",
+          "examples": [
+            "CuのXAFS測定"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "identifier": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "pid": {
+              "title": "PID番号",
+              "description": "Persistent ID\n@data_info@identifier@pid (optional · keyword)\nSupplement: データ登録毎にユニークな値,  facility-specific",
+              "examples": [
+                " spring8.7e55cc2d-e93e-421f-8d71-6d4bfe9cc339"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "proposal_number": {
+              "title": "課題番号",
+              "description": "proposal number\n@data_info@identifier@proposal_number (optional · string)\nSupplement: facility-specific, Proposal No. etc.",
+              "examples": [
+                "2014S0000"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "register_name": {
+              "title": "登録名",
+              "description": "register name\n@data_info@identifier@register_name (optional · string)",
+              "examples": [
+                "/SPring-8/BL14B2/XAFS_Standard/Ag/K/111/Ag2CrO4 "
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "related_ids": {
+          "title": "関連するデータセットのIDの配列",
+          "description": "related id  list of the dataset\n@data_info@related_ids (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "title": "関連するデータセットのID",
+                "description": "id of the related dataset\n@data_info@related_ids.id (optional · string)",
+                "examples": [
+                  " spring8.7e55cc2d-e93e-421f-8d71-6d4bfe9cc330"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "description": {
+                "title": "関連するデータセットの記述",
+                "description": "description of the related dataset\n@data_info@related_ids.description (optional · string)",
+                "examples": [
+                  "time-resolved"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "comment": {
+          "title": "コメント",
+          "description": "comment\n@data_info@comment (optional · string)",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "metadata_format": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "version": {
+              "title": "メタデータフォーマットバージョン",
+              "description": "metadata format version\n@data_info@metadata_format@version (optional · string)",
+              "examples": [
+                " XAFS.20230121"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "schema_uri": {
+              "title": "メタデータスキーマのURI",
+              "description": "URI of metadata schema\n@data_info@metadata_format@schema_uri (optional · string)",
+              "examples": [
+                "https://raw.githubusercontent.com/xafs-db/xafs-schema/main/draft/20230203/xafs-schema.json"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "version_branch": {
+              "title": "メタデータフォーマットのバージョンブランチ",
+              "description": "metadata format version branch\n@data_info@metadata_format@version_branch (optional · string)\nSupplement: 元のバージョンからブランチさせる際に指定 (通常は不要)",
+              "examples": [
+                "AichiSR.20230121"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "measurement_methods": {
+          "title": "計測手法のリスト",
+          "description": "list of measurement methods\n@data_info@measurement_methods (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "category": {
+                "title": "計測手法カテゴリ",
+                "description": "category of measurement method\n@data_info@measurement_methods.category (optional · string)",
+                "examples": [
+                  "spectroscopy"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "sub_category": {
+                "title": "計測手法サブカテゴリ",
+                "description": "sub category of measurement method\n@data_info@measurement_methods.sub_category (optional · string)",
+                "examples": [
+                  "XAFS"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "data_depositor",
+        "contact_name",
+        "deposite_time",
+        "title"
+      ],
+      "additionalProperties": false
+    },
+    "facility": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "title": "施設名",
+          "description": "facility name\n@facility@name (required · string)",
+          "examples": [
+            "PF-AR"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "ring": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "energy": {
+              "title": "ビームエネルギー",
+              "description": "beam energy\n@facility@ring@energy (optional · double)",
+              "examples": [
+                100000
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "energy_unit": {
+              "title": "ビームエネルギー単位",
+              "description": "beam energy unit\n@facility@ring@energy_unit (optional · string)",
+              "examples": [
+                "GeV"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "filling_pattern": {
+              "title": "フィリングパターン",
+              "description": "filling pattern\n@facility@ring@filling_pattern (optional · string)",
+              "examples": [
+                "4 banch train X 84"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "filling_pattern_mode": {
+              "title": "フィリングパターンモード",
+              "description": "filling pattern mode\n@facility@ring@filling_pattern_mode (optional · string)",
+              "examples": [
+                "A"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "start_current": {
+              "title": "蓄積電流(開始時)",
+              "description": "beam current (start)\n@facility@ring@start_current (optional · double)",
+              "examples": [
+                99.9
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "start_current_unit": {
+              "title": "蓄積電流単位(開始時)",
+              "description": "beam current unit (start)\n@facility@ring@start_current_unit (optional · string)",
+              "examples": [
+                "mA"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "end_current": {
+              "title": "蓄積電流(終了時)",
+              "description": "beam current (end)\n@facility@ring@end_current (optional · double)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "end_current_unit": {
+              "title": "蓄積電流単位(終了時)",
+              "description": "beam current unit (end)\n@facility@ring@end_current_unit (optional · string)",
+              "examples": [
+                "mA"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "light_source": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "title": "光源の種類",
+              "description": "light source type\n@facility@light_source@type (optional · string)\nEnum: BM, U, W",
+              "examples": [
+                "BM"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ],
+              "enum": [
+                "BM",
+                "U",
+                "W",
+                null
+              ]
+            },
+            "polarization": {
+              "title": "光源の偏光",
+              "description": "polarization of light soruce\n@facility@light_source@polarization (optional · string)",
+              "examples": [
+                "circular"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "beamline": {
+          "title": "ビームライン名",
+          "description": "beamline\n@facility@beamline (required · string)",
+          "examples": [
+            "BL14B2"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "name",
+        "beamline"
+      ],
+      "additionalProperties": false
+    },
+    "files": {
+      "title": "ファイル配列 (フォーマット毎に定義)",
+      "description": "file array defined by each format)\n@files (optional · array)",
+      "type": [
+        "array",
+        "null"
+      ],
+      "items": {
+        "type": [
+          "object",
+          "null"
+        ],
+        "properties": {
+          "file": {
+            "title": "各フォーマットで利用されるファイルリスト",
+            "description": "file array used for each formaed\n@files@file (optional · array)",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "name": {
+                  "title": "ファイル名",
+                  "description": "filename\n@files@file.name (optional · string)",
+                  "examples": [
+                    "Cu_XAFS"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "description": {
+            "title": "ファイルに関する記述",
+            "description": "description of the file\n@files.description (optional · string)\nSupplement: experimental,calibrated,corrected,thumbnail",
+            "examples": [
+              "experimental"
+            ],
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "extension": {
+            "title": "ファイル拡張子",
+            "description": "file extension\n@files.extension (optional · string)",
+            "examples": [
+              "dat"
+            ],
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "format": {
+            "title": "ファイルフォーマット",
+            "description": "file format\n@files.format (optional · string)",
+            "examples": [
+              9809
+            ],
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "headerlines": {
+            "title": "データコラムまでの行数",
+            "description": "Number of rows before measured data columns\n@files.headerlines (optional · integer)",
+            "examples": [
+              3
+            ],
+            "type": [
+              "string",
+              "number",
+              "null"
+            ]
+          },
+          "columns": {
+            "title": "データコラムの配列",
+            "description": "data column array\n@files.columns (optional · array)",
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "name": {
+                  "title": "コラム名",
+                  "description": "Header name for each column, e.g., obs_angle, I0, energy, SDD_count\n@files.columns.name (optional · string)",
+                  "examples": [
+                    "energy"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "title": "コラム名の単位",
+                  "description": "column unit\n@files.columns.unit (optional · string)",
+                  "examples": [
+                    "eV"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "type": {
+                  "title": "コラムの種類 (raw,processed)",
+                  "description": "column type (raw,processed)\n@files.columns.type (optional · string)\nEnum: raw, processed",
+                  "examples": [
+                    "raw"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ],
+                  "enum": [
+                    "raw",
+                    "processed",
+                    null
+                  ]
+                },
+                "additional_data": {
+                  "title": "補足データ",
+                  "description": "additional data\n@files.columns.additional_data (optional · string)",
+                  "examples": [
+                    "Uncalibrated"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "detection": {
+                  "title": "検出方法",
+                  "description": "detection method\n@files.columns.detection (optional · string)",
+                  "examples": [
+                    "transmission/fluorescense"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "reference_to_detector": {
+                  "title": "参照している検出器",
+                  "description": "reference to detector\n@files.columns.reference_to_detector (optional · string)\nSupplement: @instrument@detectors.name から引用する",
+                  "examples": [
+                    "(If1+If2+If3)/I0"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          }
+        },
+        "additionalProperties": false
+      }
+    },
+    "instrument": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "arrangement": {
+          "title": "装置の配置",
+          "description": "arrange of instrument\n@instrument@arrangement (optional · string)\nSupplement: The order of notation is from upstream to downstream. Separator is defined as \"//\".",
+          "examples": [
+            "S1//M1//groove_entrance_slit//DCM//groove_exit_slit//S2"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "monochromator": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "name": {
+              "title": "分光器の名前",
+              "description": "monochromator name\n@instrument@monochromator@name (optional · string)",
+              "examples": [
+                "DCM"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "distance": {
+              "title": "分光器と光源間の距離 (施設依存)",
+              "description": "distance of monochromator from light source (facility-specific)\n@instrument@monochromator@distance (optional · double)",
+              "examples": [
+                4000
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "distance_unit": {
+              "title": "分光器と光源間の距離の単位",
+              "description": "distance unit of monochromator from light source\n@instrument@monochromator@distance_unit (optional · string)",
+              "examples": [
+                "m"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "type": {
+              "title": "分光器の種類",
+              "description": "monochromator type\n@instrument@monochromator@type (optional · string)",
+              "examples": [
+                "DCM"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "scan_mode": {
+              "title": "分光器のスキャンモード",
+              "description": "monochromator scan mode\n@instrument@monochromator@scan_mode (optional · string)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "detail": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "crystal_material": {
+                  "title": "分光器結晶の物質名",
+                  "description": "crystal material of monochromator\n@instrument@monochromator@detail@crystal_material (optional · string)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "crystal_plane": {
+                  "title": "分光器結晶の物質面",
+                  "description": "crystal plane of monochromator\n@instrument@monochromator@detail@crystal_plane (optional · string)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "crystal_d": {
+                  "title": "分光結晶面間隔",
+                  "description": "monochrometer distance\n@instrument@monochromator@detail@crystal_d (optional · double)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "crystal_d_unit": {
+                  "title": "分光結晶面間隔単位",
+                  "description": "monochrometer distance unit\n@instrument@monochromator@detail@crystal_d_unit (optional · string)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "groove_deviation_angle": {
+                  "title": "groove deviation angle",
+                  "description": "@instrument@monochromator@detail@groove_deviation_angle (optional · double)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "groove_deviation_angle_unit": {
+                  "title": "groove deviation angle unit",
+                  "description": "@instrument@monochromator@detail@groove_deviation_angle_unit (optional · string)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "groove_density": {
+                  "title": "groove density",
+                  "description": "@instrument@monochromator@detail@groove_density (optional · double)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "groove_density_unit": {
+                  "title": "groove density unit",
+                  "description": "@instrument@monochromator@detail@groove_density_unit (optional · string)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "groove_depth": {
+                  "title": "groove depth",
+                  "description": "@instrument@monochromator@detail@groove_depth (optional · double)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "groove_depth_unit": {
+                  "title": "groove depth unit",
+                  "description": "@instrument@monochromator@detail@groove_depth_unit (optional · string)",
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "mirrors": {
+          "title": "ミラーのリスト",
+          "description": "mirror list\n@instrument@mirrors (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "title": "ミラーの名前",
+                "description": "mirror name\n@instrument@mirrors.name (optional · string)",
+                "examples": [
+                  "M1"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "distance": {
+                "title": "ミラーの距離",
+                "description": "distance of mirror\n@instrument@mirrors.distance (optional · double)",
+                "examples": [
+                  3500
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "distance_unit": {
+                "title": "ミラーの距離の単位",
+                "description": "distance unit of mirror\n@instrument@mirrors.distance_unit (optional · string)",
+                "examples": [
+                  "mm"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "role": {
+                "title": "ミラーの役割",
+                "description": "role of mirror\n@instrument@mirrors.role (optional · string)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "type": {
+                "title": "ミラーの種類",
+                "description": "mirror type\n@instrument@mirrors.type (optional · string)",
+                "examples": [
+                  "higher-order-cut"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "angle": {
+                "title": "ミラーの角度",
+                "description": "mirror angle\n@instrument@mirrors.angle (optional · double)",
+                "examples": [
+                  4
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "angle_unit": {
+                "title": "ミラーの角度の単位",
+                "description": "mirror angle unit\n@instrument@mirrors.angle_unit (optional · string)",
+                "examples": [
+                  "mrad"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "coating": {
+                "title": "ミラーコーティング",
+                "description": "mirror coating\n@instrument@mirrors.coating (optional · string)",
+                "examples": [
+                  "Rh"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "shape": {
+                "title": "ミラー形状",
+                "description": "mirror shape\n@instrument@mirrors.shape (optional · string)",
+                "examples": [
+                  "flat"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "filters": {
+          "title": "フィルターのリスト",
+          "description": "filter list\n@instrument@filters (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "title": "フィルター名",
+                "description": "filter name\n@instrument@filters.name (optional · string)",
+                "examples": [
+                  "F1"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "distance": {
+                "title": "フィルターの距離",
+                "description": "filter distance\n@instrument@filters.distance (optional · double)",
+                "examples": [
+                  2000
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "distance_unit": {
+                "title": "フィルターの距離の単位",
+                "description": "filter distance unit\n@instrument@filters.distance_unit (optional · string)",
+                "examples": [
+                  "mm"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "role": {
+                "title": "フィルターの役割",
+                "description": "role of filter\n@instrument@filters.role (optional · string)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "material": {
+                "title": "フィルターの物質名",
+                "description": "material of filter\n@instrument@filters.material (optional · string)",
+                "examples": [
+                  "Be"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "thickness": {
+                "title": "フィルターの厚さ",
+                "description": "filter thickness\n@instrument@filters.thickness (optional · double)",
+                "examples": [
+                  1
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "thickness_unit": {
+                "title": "フィルターの厚さの単位",
+                "description": "filter thickness unit\n@instrument@filters.thickness_unit (optional · string)",
+                "examples": [
+                  "mm"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "slits": {
+          "title": "スリットのリスト",
+          "description": "list for slit\n@instrument@slits (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "title": "スリット名",
+                "description": "slit name\n@instrument@slits.name (optional · string)",
+                "examples": [
+                  "S1"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "type": {
+                "title": "スリット種類",
+                "description": "slit type\n@instrument@slits.type (optional · string)",
+                "examples": [
+                  "4D-slit"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "distance": {
+                "title": "スリットの距離",
+                "description": "distance of slit\n@instrument@slits.distance (optional · double)",
+                "examples": [
+                  1000
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "distance_unit": {
+                "title": "スリットの距離の単位",
+                "description": "distance unit of slit\n@instrument@slits.distance_unit (optional · string)",
+                "examples": [
+                  "mm"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "vertical_size": {
+                "title": "スリット垂直方向サイズ",
+                "description": "slit vertical size\n@instrument@slits.vertical_size (optional · double)",
+                "examples": [
+                  1
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "vertical_size_unit": {
+                "title": "スリット垂直方向サイズの単位",
+                "description": "slit vertical size unit\n@instrument@slits.vertical_size_unit (optional · string)",
+                "examples": [
+                  "mm"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "horizontal_size": {
+                "title": "スリット平行方向サイズ",
+                "description": "slit horizontal size\n@instrument@slits.horizontal_size (optional · double)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "horizontal_size_unit": {
+                "title": "スリット平行方向サイズの単位",
+                "description": "slit horizontal size unit\n@instrument@slits.horizontal_size_unit (optional · string)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "diameter": {
+                "title": "スリット直径",
+                "description": "slit diameter\n@instrument@slits.diameter (optional · double)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "diameter_unit": {
+                "title": "スリット直径の単位",
+                "description": "slit diameter unit\n@instrument@slits.diameter_unit (optional · string)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "measurement": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "edges": {
+          "title": "吸収端配列",
+          "description": "array of absorption edge\n@measurement@edges (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "element": {
+                "title": "吸収端の元素",
+                "description": "absorpation edge  element\n@measurement@edges.element (optional · string)",
+                "examples": [
+                  "Co"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "edge": {
+                "title": "吸収端名",
+                "description": "absorpation edge  name\n@measurement@edges.edge (optional · string)",
+                "examples": [
+                  "L3-edge"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        },
+        "measured_time": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "start_time": {
+              "title": "計測開始時刻",
+              "description": "start time of measurement\n@measurement@measured_time@start_time (optional · date)",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])([ T]([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "end_time": {
+              "title": "計測終了時刻",
+              "description": "end time of masurement\n@measurement@measured_time@end_time (optional · date)",
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])([ T]([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "energy_calibration": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "standard_sample": {
+              "title": "standard sample for energy calibration",
+              "description": "@measurement@energy_calibration@standard_sample (optional · string)",
+              "examples": [
+                "alpha-Al2O3"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "calibration_position": {
+              "title": "calibration position of energy calibration",
+              "description": "@measurement@energy_calibration@calibration_position (optional · string)",
+              "examples": [
+                "white line peak maximum"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "energy": {
+              "title": "energy used for energy calibration",
+              "description": "@measurement@energy_calibration@energy (optional · double)",
+              "examples": [
+                1567.71
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "energy_unit": {
+              "title": "energy unit used for energy calibration",
+              "description": "@measurement@energy_calibration@energy_unit (optional · string)",
+              "examples": [
+                "eV"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "tune": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "title": "tune type",
+              "description": "@measurement@tune@type (optional · string)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "angle": {
+              "title": "tune angle",
+              "description": "@measurement@tune@angle (optional · double)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "angle_unit": {
+              "title": "tune angle unit",
+              "description": "@measurement@tune@angle_unit (optional · string)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "energy": {
+              "title": "tune energy",
+              "description": "@measurement@tune@energy (optional · double)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "energy_unit": {
+              "title": "tune energy unit",
+              "description": "@measurement@tune@energy_unit (optional · string)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "ratio": {
+              "title": "tune ratio",
+              "description": "@measurement@tune@ratio (optional · double)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "ratio_unit": {
+              "title": "tune ratio unit",
+              "description": "@measurement@tune@ratio_unit (optional · string)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "section": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "number": {
+              "title": "section number",
+              "description": "@measurement@section@number (optional · integer)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "blocks": {
+              "title": "arrray of section block",
+              "description": "@measurement@section@blocks (optional · array)",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "start": {
+                    "title": "start value",
+                    "description": "@measurement@section@blocks.start (optional · double)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "start_unit": {
+                    "title": "start unit",
+                    "description": "@measurement@section@blocks.start_unit (optional · string)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "end": {
+                    "title": "end value",
+                    "description": "@measurement@section@blocks.end (optional · double)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "end_unit": {
+                    "title": "end unit",
+                    "description": "@measurement@section@blocks.end_unit (optional · string)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "delta": {
+                    "title": "delta",
+                    "description": "@measurement@section@blocks.delta (optional · double)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "delta_unit": {
+                    "title": "delta unit",
+                    "description": "@measurement@section@blocks.delta_unit (optional · string)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "wait_time": {
+                    "title": "wait time",
+                    "description": "@measurement@section@blocks.wait_time (optional · double)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "wait_time_unit": {
+                    "title": "wait time unit",
+                    "description": "@measurement@section@blocks.wait_time_unit (optional · string)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "dwell_time": {
+                    "title": "dwell time",
+                    "description": "@measurement@section@blocks.dwell_time (optional · double)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "dwell_time_unit": {
+                    "title": "dwell time unit",
+                    "description": "@measurement@section@blocks.dwell_time_unit (optional · string)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "sampling_number": {
+                    "title": "サンプリング数",
+                    "description": "samping number\n@measurement@section@blocks.sampling_number (optional · integer)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "data_points": {
+              "title": "データ数",
+              "description": "data points\n@measurement@section@data_points (optional · integer)",
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "chamber_environment": {
+          "title": "チェンバー環境",
+          "description": "chamber environment\n@measurement@chamber_environment (optional · string)",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "additional_data": {
+          "title": "補足事項",
+          "description": "additional data\n@measurement@additional_data (optional · string)",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "detectors": {
+          "title": "検出器の配列",
+          "description": "detector array\n@measurement@detectors (optional · array)",
+          "type": [
+            "array",
+            "null"
+          ],
+          "items": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "name": {
+                "title": "検出器の名前",
+                "description": "detector name\n@measurement@detectors.name (optional · string)",
+                "examples": [
+                  "I0 , I1, I2 etc."
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "arrangement": {
+                "title": "Detecting and signal processing flow are described in order, separated by \"//\"",
+                "description": "@measurement@detectors.arrangement (optional · string)",
+                "examples": [
+                  "IC//Current Amp.//V/F Converter//Counter"
+                ],
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              },
+              "hardware": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "type": {
+                    "title": "ハードウェアの種類",
+                    "description": "type of  hardware\n@measurement@detectors.hardware@type (optional · string)",
+                    "examples": [
+                      "IC"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "manufacturer": {
+                    "title": "ハードウェアのメーカー",
+                    "description": "manufacturer of hardware\n@measurement@detectors.hardware@manufacturer (optional · string)",
+                    "examples": [
+                      "OHYO KOKEN KOGYO CO., LTD."
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "model_number": {
+                    "title": "ハードウェアのモデル番号",
+                    "description": "model number of hardware\n@measurement@detectors.hardware@model_number (optional · string)",
+                    "examples": [
+                      "18cm"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "drain": {
+                    "type": [
+                      "object",
+                      "null"
+                    ],
+                    "properties": {
+                      "type": {
+                        "title": "ドレインの種類",
+                        "description": "drain type  of  hardware\n@measurement@detectors.hardware@drain@type (optional · string)\nSupplement: mirror/mesh,",
+                        "type": [
+                          "string",
+                          "number",
+                          "null"
+                        ]
+                      }
+                    },
+                    "additionalProperties": false
+                  },
+                  "coating_material": {
+                    "title": "塗料",
+                    "description": "coating material\n@measurement@detectors.hardware@coating_material (optional · string)",
+                    "examples": [
+                      "Ni"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "aperture_ratio": {
+                    "title": "口径比",
+                    "description": "aperture ratio\n@measurement@detectors.hardware@aperture_ratio (optional · double)",
+                    "examples": [
+                      89
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "aperture_ratio_unit": {
+                    "title": "口径比の単位",
+                    "description": "aperture ratio unit\n@measurement@detectors.hardware@aperture_ratio_unit (optional · string)",
+                    "examples": [
+                      "%"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "gases_number": {
+                    "title": "ガスの要素数",
+                    "description": "gas number\n@measurement@detectors.hardware@gases_number (optional · integer)",
+                    "examples": [
+                      2
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "gases": {
+                    "title": "ガスのリスト",
+                    "description": "gas list\n@measurement@detectors.hardware@gases (optional · array)",
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "name": {
+                          "title": "ガス名",
+                          "description": "name of  gas\n@measurement@detectors.hardware@gases.name (optional · string)",
+                          "examples": [
+                            "N2"
+                          ],
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "proportion": {
+                          "title": "ガスの割合",
+                          "description": "proportion of  gas\n@measurement@detectors.hardware@gases.proportion (optional · double)",
+                          "examples": [
+                            50
+                          ],
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "applied_voltage": {
+                    "title": "印加電圧",
+                    "description": "applied voltage\n@measurement@detectors.hardware@applied_voltage (optional · double)",
+                    "examples": [
+                      1500
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "applied_voltage_unit": {
+                    "title": "印加電圧の単位",
+                    "description": "applied voltage unit\n@measurement@detectors.hardware@applied_voltage_unit (optional · string)",
+                    "examples": [
+                      "V"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "device_number_total": {
+                    "title": "全体の素子の数",
+                    "description": "total device number\n@measurement@detectors.hardware@device_number_total (optional · integer)\nSupplement: 素子が複数ある場合に記述",
+                    "examples": [
+                      19
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "dimension": {
+                    "title": "次元数",
+                    "description": "dimension number\n@measurement@detectors.hardware@dimension (optional · integer)",
+                    "examples": [
+                      2
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "device_number_1": {
+                    "title": "素子の数 (1次元方向)",
+                    "description": "device number (dimension 1)\n@measurement@detectors.hardware@device_number_1 (optional · integer)",
+                    "examples": [
+                      1024
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "device_number_2": {
+                    "title": "素子の数 (2次元方向)",
+                    "description": "device number (dimension 2)\n@measurement@detectors.hardware@device_number_2 (optional · integer)",
+                    "examples": [
+                      1024
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "applied_voltages": {
+                    "title": "印加電圧のリスト",
+                    "description": "list of applied voltages\n@measurement@detectors.hardware@applied_voltages (optional · array)\nSupplement: 素子が複数ある場合に記述",
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "applied_voltage": {
+                          "title": "各素子の印加電圧",
+                          "description": "applied voltage (each device)\n@measurement@detectors.hardware@applied_voltages.applied_voltage (optional · double)\nSupplement: 素子が複数ある場合に記述",
+                          "examples": [
+                            1500
+                          ],
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "applied_voltage_unit": {
+                          "title": "各素子の印加電圧の単位",
+                          "description": "applied voltage unit (each device)\n@measurement@detectors.hardware@applied_voltages.applied_voltage_unit (optional · string)\nSupplement: 素子が複数ある場合に記述",
+                          "examples": [
+                            "V"
+                          ],
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ]
+                        },
+                        "device": {
+                          "title": "素子のID",
+                          "description": "device ID\n@measurement@detectors.hardware@applied_voltages.device (optional · integer)\nSupplement: 素子が複数ある場合に記述",
+                          "examples": [
+                            1
+                          ],
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "applied_voltage_front": {
+                    "title": "印加電圧 (front)",
+                    "description": "applied voltage (front)\n@measurement@detectors.hardware@applied_voltage_front (optional · double)",
+                    "examples": [
+                      10
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "applied_voltage_front_unit": {
+                    "title": "印加電圧(ront) の単位",
+                    "description": "applied voltage unit (front)\n@measurement@detectors.hardware@applied_voltage_front_unit (optional · string)",
+                    "examples": [
+                      "V"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "applied_voltage_rear": {
+                    "title": "印加電圧 (rear)",
+                    "description": "applied voltage (rear)\n@measurement@detectors.hardware@applied_voltage_rear (optional · double)",
+                    "examples": [
+                      100
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "applied_voltage_rear_unit": {
+                    "title": "印加電圧 (rear) の単位",
+                    "description": "applied voltage unit (rear)\n@measurement@detectors.hardware@applied_voltage_rear_unit (optional · string)",
+                    "examples": [
+                      "V"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "battery_box_voltage": {
+                    "title": "バッテリーボックス電圧",
+                    "description": "battery box voltage\n@measurement@detectors.hardware@battery_box_voltage (optional · double)",
+                    "examples": [
+                      200
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "battery_box_voltage_unit": {
+                    "title": "バッテリーボックス電圧の単位",
+                    "description": "battery box voltage unit\n@measurement@detectors.hardware@battery_box_voltage_unit (optional · string)",
+                    "examples": [
+                      "V"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "deflection_voltage": {
+                    "title": "偏向電圧",
+                    "description": "deflection voltage\n@measurement@detectors.hardware@deflection_voltage (optional · double)",
+                    "examples": [
+                      50
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "deflection_voltage_unit": {
+                    "title": "偏向電圧の単位",
+                    "description": "deflection voltage unit\n@measurement@detectors.hardware@deflection_voltage_unit (optional · string)",
+                    "examples": [
+                      "V"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "retarding_voltage": {
+                    "title": "阻止電圧",
+                    "description": "retarding voltage\n@measurement@detectors.hardware@retarding_voltage (optional · double)",
+                    "examples": [
+                      15
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "retarding_voltage_unit": {
+                    "title": "阻止電圧の単位",
+                    "description": "retarding voltage unit\n@measurement@detectors.hardware@retarding_voltage_unit (optional · double)",
+                    "examples": [
+                      "V"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              },
+              "processing_lines": {
+                "title": "processing lineの配列",
+                "description": "array for processing line\n@measurement@detectors.processing_lines (optional · array)",
+                "type": [
+                  "array",
+                  "null"
+                ],
+                "items": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "conversion_factor": {
+                      "title": "conversion factorの値",
+                      "description": "conversion factor\n@measurement@detectors.processing_lines.conversion_factor (optional · double)\nSupplement: Conversion from instrument output to photon counts (per line)",
+                      "examples": [
+                        100000000
+                      ],
+                      "type": [
+                        "string",
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "conversion_factor_unit": {
+                      "title": "conversion factorの単位",
+                      "description": "conversion factor unit\n@measurement@detectors.processing_lines.conversion_factor_unit (optional · string)",
+                      "examples": [
+                        "/pA"
+                      ],
+                      "type": [
+                        "string",
+                        "number",
+                        "null"
+                      ]
+                    },
+                    "processors": {
+                      "title": "processor の配列",
+                      "description": "aray or processor\n@measurement@detectors.processing_lines.processors (optional · array)",
+                      "type": [
+                        "array",
+                        "null"
+                      ],
+                      "items": {
+                        "type": [
+                          "object",
+                          "null"
+                        ],
+                        "properties": {
+                          "processor": {
+                            "title": "processor名",
+                            "description": "processor name\n@measurement@detectors.processing_lines.processors.processor (optional · string)\nSupplement: Module (processor) used in each step of signal processing",
+                            "examples": [
+                              "Current Amp."
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "type": {
+                            "title": "processorの種類",
+                            "description": "processor type\n@measurement@detectors.processing_lines.processors.type (optional · string)",
+                            "examples": [
+                              "Average"
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "manufacturer": {
+                            "title": "processorのメーカー",
+                            "description": "manufacture of processor\n@measurement@detectors.processing_lines.processors.manufacturer (optional · string)",
+                            "examples": [
+                              "NF"
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "model_number": {
+                            "title": "processorのモデル番号",
+                            "description": "model number of processor\n@measurement@detectors.processing_lines.processors.model_number (optional · string)",
+                            "examples": [
+                              "CA5350"
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "gain": {
+                            "title": "processorのゲイン",
+                            "description": "gain value or processor\n@measurement@detectors.processing_lines.processors.gain (optional · double)",
+                            "examples": [
+                              1000000
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "gain_unit": {
+                            "title": "processorのゲインの単位",
+                            "description": "gain value unit of processor\n@measurement@detectors.processing_lines.processors.gain_unit (optional · string)",
+                            "examples": [
+                              "V/A"
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "time_constant": {
+                            "title": "processorの時定数",
+                            "description": "time constant of processor\n@measurement@detectors.processing_lines.processors.time_constant (optional · double)",
+                            "examples": [
+                              0.001
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "time_constant_unit": {
+                            "title": "processorの時定数の単位",
+                            "description": "time constant unit of processor\n@measurement@detectors.processing_lines.processors.time_constant_unit (optional · string)",
+                            "examples": [
+                              "s"
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "spatial_resolution": {
+                            "title": "processorの空間分解能",
+                            "description": "spatial resolution of processor\n@measurement@detectors.processing_lines.processors.spatial_resolution (optional · double)",
+                            "examples": [
+                              10
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "spatial_resolution_unit": {
+                            "title": "processorの空間分解能の単位",
+                            "description": "spatial resolution unit of processor\n@measurement@detectors.processing_lines.processors.spatial_resolution_unit (optional · double)",
+                            "examples": [
+                              "um"
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "unit_id": {
+                            "title": "processorのunit id",
+                            "description": "unit id of processor\n@measurement@detectors.processing_lines.processors.unit_id (optional · integer)",
+                            "examples": [
+                              2
+                            ],
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "shaping_parameter": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "peaking_time": {
+                                "title": "peaking time of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@peaking_time (optional · double)",
+                                "examples": [
+                                  5e-07
+                                ],
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "peaking_time_unit": {
+                                "title": "peaking time unit of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@peaking_time_unit (optional · string)",
+                                "examples": [
+                                  "s"
+                                ],
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "through_rate": {
+                                "title": "through rate of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@through_rate (optional · double)",
+                                "examples": [
+                                  1e-09
+                                ],
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "through_rate_unit": {
+                                "title": "through rate unit of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@through_rate_unit (optional · string)",
+                                "examples": [
+                                  " s/V"
+                                ],
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "rising_time": {
+                                "title": "rising time of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@rising_time (optional · double)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "rising_time_unit": {
+                                "title": "rising time unit of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@rising_time_unit (optional · string)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "fast_process_peaking_time": {
+                                "title": "fast process peaking time  of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@fast_process_peaking_time (optional · double)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "fast_process_peaking_time_unit": {
+                                "title": "fast process peaking time unit of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@fast_process_peaking_time_unit (optional · string)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "slow_process_peaking_time": {
+                                "title": "slow process peaking time  of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@slow_process_peaking_time (optional · double)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "slow_process_peaking_time_unit": {
+                                "title": "slow process peaking time unit of shaping parameter",
+                                "description": "@measurement@detectors.processing_lines.processors.shaping_parameter@slow_process_peaking_time_unit (optional · string)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "ROI": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "lower_limit": {
+                                "title": "ROI lower limit",
+                                "description": "@measurement@detectors.processing_lines.processors.ROI@lower_limit (optional · double)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "upper_limit": {
+                                "title": "ROI upper limit",
+                                "description": "@measurement@detectors.processing_lines.processors.ROI@upper_limit (optional · double)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "unit": {
+                                "title": "ROI unit",
+                                "description": "@measurement@detectors.processing_lines.processors.ROI@unit (optional · string)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "deadtime": {
+                            "type": [
+                              "object",
+                              "null"
+                            ],
+                            "properties": {
+                              "value": {
+                                "title": "deadtime",
+                                "description": "@measurement@detectors.processing_lines.processors.deadtime@value (optional · double)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "unit": {
+                                "title": "deadtime unit",
+                                "description": "@measurement@detectors.processing_lines.processors.deadtime@unit (optional · string)",
+                                "type": [
+                                  "string",
+                                  "number",
+                                  "null"
+                                ]
+                              },
+                              "set_at": {
+                                "type": [
+                                  "object",
+                                  "null"
+                                ],
+                                "properties": {
+                                  "energy": {
+                                    "title": "deadtime の設定エネルギー",
+                                    "description": "set energy of deadtime\n@measurement@detectors.processing_lines.processors.deadtime@set_at@energy (optional · double)",
+                                    "type": [
+                                      "string",
+                                      "number",
+                                      "null"
+                                    ]
+                                  },
+                                  "unit": {
+                                    "title": "deadtime の設定エネルギーの単位",
+                                    "description": "set energy  unit of deadtime\n@measurement@detectors.processing_lines.processors.deadtime@set_at@unit (optional · string)",
+                                    "type": [
+                                      "string",
+                                      "number",
+                                      "null"
+                                    ]
+                                  }
+                                },
+                                "additionalProperties": false
+                              }
+                            },
+                            "additionalProperties": false
+                          },
+                          "full_scale": {
+                            "title": "full scale",
+                            "description": "full scale\n@measurement@detectors.processing_lines.processors.full_scale (optional · double)",
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          },
+                          "full_scale_unit": {
+                            "title": "full scaleの単位",
+                            "description": "full scale unit\n@measurement@detectors.processing_lines.processors.full_scale_unit (optional · string)",
+                            "type": [
+                              "string",
+                              "number",
+                              "null"
+                            ]
+                          }
+                        },
+                        "additionalProperties": false
+                      }
+                    }
+                  },
+                  "additionalProperties": false
+                }
+              },
+              "additional_data": {
+                "title": "検出器に関する補足事項",
+                "description": "additional data of detector\n@measurement@detectors.additional_data (optional · string)",
+                "type": [
+                  "string",
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "additionalProperties": false
+          }
+        }
+      },
+      "additionalProperties": false
+    },
+    "sample": {
+      "type": "object",
+      "properties": {
+        "chemical_formula": {
+          "title": "試料化学式",
+          "description": "chemical formula\n@sample@chemical_formula (optional · string)",
+          "examples": [
+            "V2O5"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "title": "サンプル名",
+          "description": "sample name\n@sample@name (required · string)",
+          "examples": [
+            "vanadium (II) oxide"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "supplier": {
+          "title": "サンプル名業者",
+          "description": "sample supplier\n@sample@supplier (optional · string)",
+          "examples": [
+            "KOJUNDO KAGAKU"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "model_number": {
+          "title": "サンプルモデル番号",
+          "description": "sample model number\n@sample@model_number (optional · string)",
+          "examples": [
+            "VVO03GB"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "lot_number": {
+          "title": "サンプルロット番号",
+          "description": "sample lot number\n@sample@lot_number (optional · string)",
+          "examples": [
+            1234567
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "CAS_number": {
+          "title": "サンプルCAS番号",
+          "description": "sample CAS number\n@sample@CAS_number (optional · string)",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "identifier": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "global_identifiers": {
+              "title": "サンプル識別子のリスト(グローバル)",
+              "description": "list of sample global identifiers\n@sample@identifier@global_identifiers (optional · array)",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "global_identifier": {
+                    "title": "サンプル識別子 (グローバル)",
+                    "description": "sample global identifier\n@sample@identifier@global_identifiers.global_identifier (optional · string)\nSupplement: IDs in well-known external databases",
+                    "examples": [
+                      "CID:14814"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "local_identifiers": {
+              "title": "サンプル識別子のリスト (ローカル)",
+              "description": "list of sample local identifier\n@sample@identifier@local_identifiers (optional · array)",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "local_identifier": {
+                    "title": "サンプル識別子 (ローカル)",
+                    "description": "sample local identifier\n@sample@identifier@local_identifiers.local_identifier (optional · string)\nSupplement: ID used in the experimental group",
+                    "examples": [
+                      "VO-00002"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            }
+          },
+          "additionalProperties": false
+        },
+        "phase": {
+          "title": "サンプルの相",
+          "description": "phase of sample\n@sample@phase (optional · string)\nEnum: gas, solid, liquid, film",
+          "examples": [
+            "solid"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "enum": [
+            "gas",
+            "solid",
+            "liquid",
+            "film",
+            null
+          ]
+        },
+        "purity": {
+          "title": "サンプル純度",
+          "description": "sample purity\n@sample@purity (optional · string)",
+          "examples": [
+            "3N #(3N, 99.5%)"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "concentration": {
+          "title": "サンプル濃度",
+          "description": "sample concentration\n@sample@concentration (optional · string)",
+          "examples": [
+            "1 wt% #(1 wt%, 1 at%, 1 vol%, 1 ppm)\n"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "shape": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "title": "サンプル形状のタイプ",
+              "description": "sample shape type\n@sample@shape@type (optional · string)",
+              "examples": [
+                "grains"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "size": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "type": {
+                  "title": "サンプルサイズのタイプ",
+                  "description": "sample size type\n@sample@shape@size@type (optional · string)\nEnum: diameter, radius, thickness",
+                  "examples": [
+                    "diameter"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ],
+                  "enum": [
+                    "diameter",
+                    "radius",
+                    "thickness",
+                    null
+                  ]
+                },
+                "value": {
+                  "title": "サンプルサイズの値",
+                  "description": "sample size value\n@sample@shape@size@value (optional · double)",
+                  "examples": [
+                    2
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "title": "サンプルサイズの単位",
+                  "description": "sample size unit\n@sample@shape@size@unit (optional · string)",
+                  "examples": [
+                    "mm"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "create_time": {
+          "title": "サンプル作成日付",
+          "description": "sample create time\n@sample@create_time (optional · date)",
+          "examples": [
+            "2023-01-12"
+          ],
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])([ T]([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contact_name": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "organization": {
+              "title": "サンプル責任者の組織",
+              "description": "organization of sample contact\n@sample@contact_name@organization (optional · string)",
+              "examples": [
+                "Ritsumeikan"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "affiliation": {
+              "title": "サンプル責任者の所属",
+              "description": "affiliation of sample contact\n@sample@contact_name@affiliation (optional · string)",
+              "examples": [
+                "Ritsumeikan SR center"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "title": "サンプル責任者名",
+              "description": "name of sample contact\n@sample@contact_name@name (optional · string)",
+              "examples": [
+                "Jiro Hokudai"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "title": "サンプル責任者の役割",
+              "description": "role of sample contact\n@sample@contact_name@role (optional · string)",
+              "examples": [
+                "responsible"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "additional_data": {
+          "title": "サンプル補足データ",
+          "description": "sample additional data\n@sample@additional_data (optional · string)",
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "condition": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "temperature": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "value": {
+                  "title": "温度",
+                  "description": "temperature\n@sample@condition@temperature@value (optional · double)\nSupplement: Only temperature has key-value as a required field. Others are generalized by \"condition\"",
+                  "examples": [
+                    300
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "title": "温度の単位",
+                  "description": "temperature unit\n@sample@condition@temperature@unit (optional · string)",
+                  "examples": [
+                    "K"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
+            "conditions": {
+              "title": "コンディションリスト",
+              "description": "list of condition\n@sample@condition@conditions (optional · array)",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "name": {
+                    "title": "コンディション名",
+                    "description": "condition name\n@sample@condition@conditions.name (optional · string)",
+                    "examples": [
+                      "sample atmosphere"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "types": {
+                    "title": "コンディションタイプリスト",
+                    "description": "list of condition type\n@sample@condition@conditions.types (optional · array)",
+                    "type": [
+                      "array",
+                      "null"
+                    ],
+                    "items": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "type": {
+                          "title": "コンディションタイプ",
+                          "description": "condition type\n@sample@condition@conditions.types.type (optional · string)\nEnum: atmosphere, voltage, current, coordinate, optical, thermal, mechanical, polarization",
+                          "type": [
+                            "string",
+                            "number",
+                            "null"
+                          ],
+                          "enum": [
+                            "atmosphere",
+                            "voltage",
+                            "current",
+                            "coordinate",
+                            "optical",
+                            "thermal",
+                            "mechanical",
+                            "polarization",
+                            null
+                          ]
+                        }
+                      },
+                      "additionalProperties": false
+                    }
+                  },
+                  "value": {
+                    "title": "コンディション値",
+                    "description": "condition value\n@sample@condition@conditions.value (optional · string)",
+                    "examples": [
+                      "0.2"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "unit": {
+                    "title": "コンディション単位",
+                    "description": "condition unit\n@sample@condition@conditions.unit (optional · string)",
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  },
+                  "additional_data": {
+                    "title": "コンディション補足データ",
+                    "description": "additional data of condition\n@sample@condition@conditions.additional_data (optional · string)",
+                    "examples": [
+                      "Vacuum"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "additional_data": {
+              "title": "補足データ",
+              "description": "additional data\n@sample@condition@additional_data (optional · string)",
+              "examples": [
+                "on carbon tape"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "reference": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "properties": {
+        "chemical_formula": {
+          "title": "[reference] 試料化学式",
+          "description": "[reference] chemical formula\n@reference@chemical_formula (optional · string)",
+          "examples": [
+            "V"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "name": {
+          "title": "[reference] サンプル名",
+          "description": "[reference] sample name\n@reference@name (optional · string)",
+          "examples": [
+            "vanadium"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "supplier": {
+          "title": "[reference] サンプル名業者",
+          "description": "[reference] sample supplier\n@reference@supplier (optional · string)",
+          "examples": [
+            "Sigma-Aaldrich"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "model_number": {
+          "title": "[reference] サンプルモデル番号",
+          "description": "[reference] sample model number\n@reference@model_number (optional · string)",
+          "examples": [
+            255205
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "lot_number": {
+          "title": "[reference] サンプルロット番号",
+          "description": "[reference] sample lot number\n@reference@lot_number (optional · string)",
+          "examples": [
+            987654
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "CAS_number": {
+          "title": "[reference] サンプルCAS番号",
+          "description": "[Reference] sample CAS number\n@reference@CAS_number (optional · string)",
+          "examples": [
+            "7440-62-2"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "identifier": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "global_identifiers": {
+              "title": "[reference] サンプル識別子のリスト(グローバル)",
+              "description": "[reference] list of sample global identifiers\n@reference@identifier@global_identifiers (optional · array)",
+              "type": [
+                "array",
+                "null"
+              ],
+              "items": {
+                "type": [
+                  "object",
+                  "null"
+                ],
+                "properties": {
+                  "global_identifier": {
+                    "title": "[reference] サンプル識別子 (グローバル)",
+                    "description": "[reference] sample global identifier\n@reference@identifier@global_identifiers.global_identifier (optional · string)\nSupplement: IDs in well-known external databases",
+                    "examples": [
+                      "SID:24861892"
+                    ],
+                    "type": [
+                      "string",
+                      "number",
+                      "null"
+                    ]
+                  }
+                },
+                "additionalProperties": false
+              }
+            },
+            "local_identifier": {
+              "title": "[reference] サンプル識別子 (ローカル)",
+              "description": "[reference] sample local identifier\n@reference@identifier@local_identifier (optional · string)\nSupplement: ID used in the experimental group",
+              "examples": [
+                "V-00100"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "phase": {
+          "title": "[reference] サンプルの相",
+          "description": "[reference] phase of sample\n@reference@phase (optional · string)\nEnum: gas, solid, liquid, film",
+          "examples": [
+            "film"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ],
+          "enum": [
+            "gas",
+            "solid",
+            "liquid",
+            "film",
+            null
+          ]
+        },
+        "purity": {
+          "title": "[reference] サンプル純度",
+          "description": "[reference] sample purity\n@reference@purity (optional · string)",
+          "examples": [
+            "3N #(3N, 99.5%)"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "concentration": {
+          "title": "[reference] サンプル濃度",
+          "description": "[reference] sample concentration\n@reference@concentration (optional · string)",
+          "examples": [
+            "1 wt% #(1 wt%, 1 at%, 1 vol%, 1 ppm)\n"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        },
+        "shape": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "type": {
+              "title": "[reference] サンプル形状のタイプ",
+              "description": "[reference] sample shape type\n@reference@shape@type (optional · string)",
+              "examples": [
+                "grains"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "size": {
+              "type": [
+                "object",
+                "null"
+              ],
+              "properties": {
+                "type": {
+                  "title": "[reference] サンプルサイズのタイプ",
+                  "description": "[reference] sample size type\n@reference@shape@size@type (optional · string)\nEnum: diameter, radius, thickness",
+                  "examples": [
+                    "diameter"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ],
+                  "enum": [
+                    "diameter",
+                    "radius",
+                    "thickness",
+                    null
+                  ]
+                },
+                "value": {
+                  "title": "[reference] サンプルサイズの値",
+                  "description": "[reference] sample size value\n@reference@shape@size@value (optional · double)",
+                  "examples": [
+                    0.25
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                },
+                "unit": {
+                  "title": "[reference] サンプルサイズの単位",
+                  "description": "[reference] sample size unit\n@reference@shape@size@unit (optional · string)",
+                  "examples": [
+                    "mm"
+                  ],
+                  "type": [
+                    "string",
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "additionalProperties": false
+        },
+        "create_time": {
+          "title": "[reference] サンプル作成日付",
+          "description": "[reference] sample create time\n@reference@create_time (optional · date)",
+          "examples": [
+            "2023-01-12"
+          ],
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^\\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\\d|3[01])([ T]([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d(\\.\\d+)?)?(Z|[+-]([01]\\d|2[0-3]):?[0-5]\\d)?)?$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "contact_name": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "properties": {
+            "organization": {
+              "title": "[reference] サンプル責任者の組織",
+              "description": "[reference] organization of sample contact\n@reference@contact_name@organization (optional · string)",
+              "examples": [
+                "Ritsumeikan"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "affiliation": {
+              "title": "[reference] サンプル責任者の所属",
+              "description": "[reference] affiliation of sample contact\n@reference@contact_name@affiliation (optional · string)",
+              "examples": [
+                "Ritsumeikan SR center"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "name": {
+              "title": "[reference] サンプル責任者名",
+              "description": "[reference] name of sample contact\n@reference@contact_name@name (optional · string)",
+              "examples": [
+                "Jiro Hokudai"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            },
+            "role": {
+              "title": "[reference] サンプル責任者の役割",
+              "description": "[reference] role of sample contact\n@reference@contact_name@role (optional · string)",
+              "examples": [
+                "responsible"
+              ],
+              "type": [
+                "string",
+                "number",
+                "null"
+              ]
+            }
+          },
+          "additionalProperties": false
+        },
+        "additional_data": {
+          "title": "[reference] サンプル補足データ",
+          "description": "[reference] sample additional data\n@reference@additional_data (optional · string)",
+          "examples": [
+            "24.8-26.0 μΩ-cm, 20°C"
+          ],
+          "type": [
+            "string",
+            "number",
+            "null"
+          ]
+        }
+      },
+      "additionalProperties": false
+    },
+    "local": {
+      "title": "local",
+      "description": "施設・グループごとの独自項目（スキーマの外。自由に書ける）\nfacility- or group-specific items (outside the schema, free form)",
+      "type": "object"
+    }
+  },
+  "required": [
+    "data_info",
+    "facility",
+    "sample"
+  ],
+  "additionalProperties": false,
+  "description": "Generated from metadata_schema-xafs.xlsx by xafs-schema. Numbers and strings are not told apart; empty values are allowed.",
+  "$comment": "version: XAFS.20230203"
+}

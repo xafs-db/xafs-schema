@@ -1,0 +1,5 @@
+{
+  "yaml.schemas": {
+    "./release/20230203/2020-12/xafs-schema.json": ["example/*.yml"]
+  }
+}
