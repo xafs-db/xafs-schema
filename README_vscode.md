@@ -13,9 +13,11 @@ VS Code の YAML 拡張に JSON Schema を読ませると、メタデータの Y
 
 ### YAMLプラグインのインストール
 
-Visual Studio Codeを起動し、左下の Extensionsをクリックし、左上の検索窓で yaml を入力し、検索します。そこで現れた Red Hat の YAMLプラグイン（`redhat.vscode-yaml`）をインストールします。
+Visual Studio Codeを起動し、左の拡張機能（Extensions、`Ctrl+Shift+X`）を開き、検索窓で yaml を入力し、検索します。そこで現れた Red Hat の YAMLプラグイン（`redhat.vscode-yaml`）の **Install** を押します。
 
-![](./fig/vscode-0.PNG)
+![拡張機能の検索で出た Red Hat の YAML。右の詳細に Install のボタンがある](./fig/vscode-install.png)
+
+2.0.0 以降の版は、JSON Schema の draft-04・draft-07・2019-09・2020-12 に対応し、YAML を YAML 1.2 として読みます（拡張の説明より）。
 
 
 
@@ -60,13 +62,8 @@ VS Code は、信頼していないフォルダ（左下に **Restricted Mode** 
 
 ### 自分の PC 全体（ユーザーの settings.json）
 
-* 左下の1で Settingsを選択します。
-* 2の上部の検索窓で settings と入力します。
-* その結果表示される 3 の Edit in settings.json をクリックします。
-
-![img](./fig/vscode-1.png)
-
-* settings.json では以下のようにyaml.schemasの設定を入力します。
+* `Ctrl+Shift+P`（または `F1`）でコマンドパレットを開き、**Preferences: Open User Settings (JSON)** を選びます。
+* 開いた settings.json では以下のようにyaml.schemasの設定を入力します。
   * **下記ではスキーマチェックを対象ファイルを \*xafs\*.yml としていますが、metadata\*.yml など、利用状況に応じて適宜スキーマチェック対象ファイルを変更してください。**
 
 ```json
@@ -85,19 +82,38 @@ VS Code は、信頼していないフォルダ（左下に **Restricted Mode** 
 
 ## スキーマチェックの利用例
 
-* メタデータ語彙の上にカーソルを移動させると説明が表示されます。
+図は `example/jxs-xafsDB-wg.yml` を、このリポジトリの `.vscode/settings.json`（緩いスキーマ）で開いたところです。
+エディタの上（1 行目の上）に、使っているスキーマの名前（`XAFS metadata schema (XAFS.20230203, loose)`）が出ます。下の帯にも出ます。
 
-![](./fig/vscode-2.png)
+### 説明を見る
 
+メタデータのキーにマウスを乗せると、説明が出ます。見出しが日本語の説明、その下に英語の説明・Key name・必須かどうか・型、補足（Supplement）、選べる値（Enum）、例です。
 
+![access_rights にマウスを乗せたところ。アクセス権限、@data_info@access_rights (optional · string)、選べる値 open / close](./fig/vscode-hover.png)
 
-* メタデータに整合性が取れていない場合にはエラーメッセージが表示されます。
-  * 下記の場合では "10^6" から "10.0e+6"に変更するとエラーは消えます。
+### 誤りを見る
 
+スキーマに合わないところに赤い波線が出ます。下の図では、3 か所をわざと間違えています。
 
-![](./fig/vscode-3.png)
+- `access_rights: opne`（選べる値に無い）
+- `colour: blue`（スキーマに無いキー）
+- `create_time: "2022/12/04"`（日付の形でない。`2022-12-04` と書く）
 
-（図は前の形のスキーマのときのものです。今のスキーマでは、説明の見出しに日本語の説明が出ます。）
+![赤い波線が出た YAML](./fig/vscode-errors.png)
+
+下の帯の ⊗ の数を押すと、「問題」（Problems）の一覧が開きます。メッセージ・項目の説明・行と列が並び、押すとその行に飛びます。
+4 つ目の `[reference] サンプル識別子 (ローカル)` は、例のファイルにもともとある食い違いです（スキーマでは文字列なのに、配列で書いている）。
+
+![問題の一覧。Value is not accepted、Property colour is not allowed、String does not match the pattern、Incorrect type が並ぶ](./fig/vscode-problems.png)
+
+日付の形の誤りは、VS Code では `String does not match the pattern of "^\d{4}-..."` のように決まりの式がそのまま出ます。
+`xafs-schema check` では「日付の形（2023-02-03 / 2023-02-03 10:30:00 など）でない」と出ます。
+
+### 補完する
+
+値を消して `Ctrl+Space` を押すと、選べる値が出ます（`access_rights` なら close / open。緩いスキーマでは空欄の null も）。キーの位置で押すと、その階に書けるキーが出ます。
+
+![access_rights の値の候補に close・null・open が出たところ](./fig/vscode-completion.png)
 
 
 
@@ -116,4 +132,4 @@ JSON Schema では書けない次の 2 つは、VS Code では出ないことが
 * 存在しない日付（`2023-02-30`）
 * 重なったキー（YAML 拡張も多くの版で指摘しますが、スキーマとは別の働きです）
 
-スキーマは Draft 7 と 2020-12 で意味の同じキーワードだけで書いているので、YAML 拡張の版が Draft 7 までしか知らなくても同じに確かめられます。
+スキーマは Draft 7 と 2020-12 で意味の同じキーワードだけで書いているので、Draft 7 までしか知らない古い版の YAML 拡張でも同じに確かめられます。
