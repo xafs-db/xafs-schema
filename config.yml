@@ -1,4 +1,6 @@
-schema_path: https://raw.githubusercontent.com/xafs-db/xafs-schema/main/release/20230203/xafs-schema.json
-#schema_path: https://raw.githubusercontent.com/xafs-db/xafs-schema/main/release/20230203/xafs-schema-strict.json
-#schema_path: ./draft/20230203/xafs-schema.json
-#schema_path: ./draft/20230203/xafs-schema-strict.json
+# check_schema.py（古い使い方）が読む設定。新しい使い方 xafs-schema check では --schema で指定する
+schema_path: ./release/20230203/2020-12/xafs-schema.json
+#schema_path: ./release/20230203/2020-12/xafs-schema-strict.json
+#schema_path: https://raw.githubusercontent.com/xafs-db/xafs-schema/main/release/20230203/2020-12/xafs-schema.json
+# 古い形のスキーマも読める / old-style schemas can be read too
+#schema_path: ./release/20230203/xafs-schema.json

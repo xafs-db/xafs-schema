@@ -1,0 +1,45 @@
+[project]
+name = "xafs-schema"
+version = "2.0.0"
+description = "XAFS metadata schema: JSON Schema generation from the Excel definition and YAML metadata checking"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+authors = [
+    { name = "Takahiro Matsumoto" }
+]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "jsonschema>=4.18",
+    "PyYAML>=6.0.1",
+    "openpyxl>=3.1",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7",
+]
+
+[project.scripts]
+xafs-schema = "xafs_schema.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+xafs_schema = ["schemas/*.json"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+# 入れた写し（site-packages）ではなく、手元の src を確かめる
+pythonpath = ["src"]
+
+[build-system]
+requires = ["setuptools>=77", "wheel"]
+build-backend = "setuptools.build_meta"
