@@ -1,4 +1,8 @@
-# xafs-schema
+# xafs-schema：XAFS メタデータのスキーマと確認ツール
+
+XAFS（X線吸収微細構造）データベースのメタデータを、JSON Schema で定義し、YAML で書いたメタデータを確かめる Python ツールです。
+
+*JSON Schema and a Python validator for XAFS (X-ray absorption fine structure) metadata written in YAML, following the metadata items discussed in the Japanese XAFS Society.*
 
 
 ## 概要
